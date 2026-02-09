@@ -1,0 +1,110 @@
+@layer reset {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    /* https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/ */
+    html {
+        -moz-text-size-adjust: none;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
+    }
+
+    body,
+    h1,
+    p {
+        margin: 0;
+    }
+
+    body {
+        min-block-size: 100vh;
+        line-height: 1.6;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    img,
+    picture {
+        max-inline-size: 100%;
+        display: block;
+    }
+}
+@layer base {
+    :root {
+        --clr-white: hsl(0, 0%, 100%);
+        --clr-slate-300: hsl(212, 45%, 89%);
+        --clr-slate-500: hsl(216, 15%, 48%);
+        --clr-slate-900: hsl(218, 44%, 22%);
+        --ff-outfit: "Outfit", sans-serif;
+    }
+    :root {
+        --text-heading: var(--clr-slate-900);
+        --text-paragraph: var(--clr-slate-500);
+
+        --background-main: var(--clr-slate-300);
+        --background-card: var(--clr-white);
+
+        --font-size-heading: 22px;
+        --font-size-paragraph: 15px;
+
+        --border-radius-1: 0.625rem;
+        --border-radius-2: 1.25rem;
+
+        --spacing-1: 40px;
+        --spacing-2: 24px;
+        --spacing-3: 16px;
+    }
+
+    body {
+        font-family: var(--ff-outfit);
+        background-color: var(--background-main);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    img {
+        border-radius: var(--border-radius-1);
+    }
+}
+
+@layer components {
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+        background-color: var(--background-card);
+        border-radius: var(--border-radius-2);
+        padding-inline: var(--spacing-3);
+        padding-block: var(--spacing-3) var(--spacing-1);
+        width: 320px;
+
+        .card__content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3);
+            padding-inline: var(--spacing-3);
+            h1 {
+                font-weight: 700;
+                color: var(--text-heading);
+                font-size: var(--font-size-heading);
+                line-height: 1.2;
+                letter-spacing: 0;
+                text-align: center;
+                margin: 0;
+            }
+            p {
+                font-weight: 400;
+                color: var(--text-paragraph);
+                font-size: var(--font-size-paragraph);
+                line-height: 1.4;
+                text-align: center;
+                letter-spacing: 0.2px;
+            }
+        }
+    }
+}
